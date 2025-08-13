@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رفع الصور</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="icon">📸</div>
+                <h1>رفع الصور</h1>
+                <p>اختر الصور من معرض الصور في جهازك لرفعها</p>
+            </div>
+            
+            <div class="content">
+                <!-- منطقة السحب والإفلات -->
+                <div id="dropZone" class="drop-zone">
+                    <div class="drop-zone-content">
+                        <div class="upload-icon">📁</div>
+                        <h3>اسحب الصور هنا أو انقر للاختيار</h3>
+                        <p>يمكنك اختيار صورة واحدة أو عدة صور</p>
+                        <input type="file" id="fileInput" multiple accept="image/*" class="file-input">
+                        <button class="select-btn" onclick="document.getElementById('fileInput').click()">
+                            <span class="btn-icon">🖼️</span>
+                            <span class="btn-text">اختيار الصور</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- معلومات الملفات المختارة -->
+                <div id="fileInfo" class="file-info hidden">
+                    <h3>الصور المختارة:</h3>
+                    <div id="fileList" class="file-list"></div>
+                    <div class="actions">
+                        <button id="uploadBtn" class="upload-btn">
+                            <span>⬆️</span>
+                            رفع الصور
+                        </button>
+                        <button id="clearBtn" class="clear-btn">
+                            <span>🗑️</span>
+                            مسح الكل
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- شريط التقدم -->
+                <div id="progressSection" class="progress-section hidden">
+                    <h3>جاري الرفع...</h3>
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <div id="progressText" class="progress-text">0%</div>
+                </div>
+                
+                <!-- النتائج -->
+                <div id="resultsSection" class="results-section hidden">
+                    <h3>تم الرفع بنجاح!</h3>
+                    <div id="uploadedImages" class="uploaded-images"></div>
+                    <button id="newUploadBtn" class="new-upload-btn">
+                        <span>➕</span>
+                        رفع صور جديدة
+                    </button>
+                </div>
+                
+                <!-- رسائل الخطأ -->
+                <div id="errorSection" class="error-section hidden">
+                    <div class="error-icon">⚠️</div>
+                    <h3>حدث خطأ</h3>
+                    <p id="errorMessage">-</p>
+                    <button id="retryBtn" class="retry-btn">إعادة المحاولة</button>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>تم إنشاؤه بواسطة Manus AI</p>
+                <div class="stats">
+                    <span id="totalFiles">0 ملف</span> • 
+                    <span id="totalSize">0 KB</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+
